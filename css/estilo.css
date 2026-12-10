@@ -1,0 +1,36 @@
+* {
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    font-family: arial;
+}
+
+.headerPrincipal {
+    background-color: #9b9b9b;
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+}
+
+.headerLinks {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.footerPrincipal {
+    background-color: #9b9b9b;
+    padding: 1rem 2rem;
+    text-align: center;
+    color: white;
+}
+
+.contenidoPrincipal {
+    padding: 1rem;
+    margin-left: 1.5rem;
+    margin-right: 1.5rem;
+    background-color: #d3d3d3;
+}
+
