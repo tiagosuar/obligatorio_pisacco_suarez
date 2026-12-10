@@ -1,8 +1,8 @@
 {
   "canchas": [
-    {"id": "1", "nombre": "Cancha futbol 5", "deporte": "Futbol", "precio": 1000, "techada": false},
-    {"id": "2", "nombre": "Cancha basket", "deporte": "Basket", "precio": 1000, "techada": false},
-    {"id": "3", "nombre": "Cancha voley", "deporte": "Voley", "precio": 1000, "techada": true},
+    {"id": "1", "nombre": "Cancha Futbol 5", "deporte": "Futbol", "precio": 1000, "techada": false},
+    {"id": "2", "nombre": "Cancha Basket", "deporte": "Basket", "precio": 1000, "techada": false},
+    {"id": "3", "nombre": "Cancha Voley", "deporte": "Voley", "precio": 1000, "techada": true},
     {"id": "4", "nombre": "Cancha Tenis", "deporte": "Tenis", "precio": 1000, "techada": true},
     {"id": "5", "nombre": "Cancha Padel", "deporte": "Padel", "precio": 1000, "techada": true},
     {"id": "6", "nombre": "Cancha Tenis 2", "deporte": "Tenis", "precio": 1000, "techada": false}
