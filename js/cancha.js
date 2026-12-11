@@ -1,3 +1,5 @@
+https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js
+
 const cancha = document.getElementById("cancha");
 const turno = document.getElementById("turno");
 const dia = document.getElementById("dia");
