@@ -10,15 +10,22 @@
 </head>
 </head>
 <body>
+        <nav class="headerPrincipal">
+        <ul class="headerLinks">
+            <li><h3>TINAS</h3></li>
+            <li><a href="/index.html">Inicio</a></li>
+            <li><a href="reservar.html">Reservar</a></li>
+            <li id="misReservas"><a href="misReservas.html">Mis Reservas</a></li>
+            <li><a href="canchas.html">Canchas</a></li>
+            <li><a href="ingresar.html">Iniciar Sesión</a></li>
+        </ul>
+    </nav>
      <div class="contenidoPrincipal">  
     <h2> Reservas </h2>
     <form action = "#" method ="post">
         <label for="Cancha">Cancha: </label><br>
        <select
-        id="cancha"
-        name="cancha" required>
-        
-
+        id="cancha" name="cancha" required>
        </select>
         <br>
         
@@ -55,9 +62,10 @@
         <br>
         <input type="submit" value="Reservar">
     </form>
+</div>
     <footer class="footerPrincipal">
         <p>Complejo deportivo "TINAS" - Todos los derechos reservados</p>
     </footer>
-</div>
+    <script src="../js/reservas.js"></script>
 </body>
 </html>
