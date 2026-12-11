@@ -1,22 +1,10 @@
 async function cargarCanchas() {
-  const selectElement = document.getElementById('cancha');
-
-  try {
-    const response = await fetch('./canchas.json');
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
+    try {
+        const respuesta = await fetch('data/canchas.json');
+        if (!respuesta.ok) {
+            throw new Error('Error al cargar las canchas');
+        }
     }
 
-    const canchas = await response.json();
-
-    items.forEach(item => {
-      // new Option(text, value) creates an <option> element
-      const option = new Option(item.name, item.id);
-      selectElement.appendChild(option);
-    });
-  } catch (error) {
-    console.error('Error loading JSON:', error);
-  }
+    const 
 }
-
-document.addEventListener('DOMContentLoaded', loadSelectOptions);
