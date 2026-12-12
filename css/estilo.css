@@ -35,3 +35,9 @@ body {
     background-color: #D5B0B0;
 }
 
+.logo {
+    width: 100px;
+    height: auto;
+    align-self: center;
+}
+
