@@ -50,9 +50,10 @@ body {
 }
 
 .logo {
-    width: 100px;
+    width: 140px;
     height: auto;
     align-self: center;
+    mix-blend-mode: screen;
 }
 
 
