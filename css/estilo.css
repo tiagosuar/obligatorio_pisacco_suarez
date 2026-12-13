@@ -1,38 +1,52 @@
-https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css
+    
+:root {
+    --azul-oscuro: #0b234b;
+    --azul-medio: #0f2f66;
+    --azul-acento: #1e90ff;
+    --fondo: #0a1226;
+    --texto: #ffffff;
+}
+
 * {
     padding: 0;
     margin: 0;
+    box-sizing: border-box;
 }
 
 body {
-    font-family: arial;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: var(--fondo);
+    color: var(--texto);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
+
 
 .headerPrincipal {
-    background-color: #0b234b;
-    display: flex;
-    justify-content: space-between;
-    padding: 1rem 2rem;
+    background-color: var(--azul-oscuro);
+    padding: 0.75rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
 }
 
-.headerLinks {
-    list-style: none;
-    display: flex;
-    gap: 1.5rem;
+.headerPrincipal .nav {
+    align-items: center;
+    gap: 0.5rem;
 }
 
-.footerPrincipal {
-    background-color: #0b234b;
-    padding: 1rem 2rem;
-    text-align: center;
-    color: white;
+.headerPrincipal .nav-link {
+    color: var(--texto);
+    border-radius: 2rem;
 }
 
-.contenidoPrincipal {
-    padding: 1rem;
-    margin-left: 1.5rem;
-    margin-right: 1.5rem;
-    background-color: #0f2f66;
+.headerPrincipal .nav-link:hover {
+    background-color: rgba(229, 223, 223, 0.763);
+}
+
+.headerPrincipal .nav-link.active {
+    background-color: var(--azul-acento);
 }
 
 .logo {
@@ -41,3 +55,91 @@ body {
     align-self: center;
 }
 
+
+.contenidoPrincipal {
+    flex: 1;
+    padding: 1.5rem;
+    margin: 1.5rem auto;
+    width: min(100% - 2rem, 1100px);
+    background-color: var(--azul-medio);
+    border-radius: 1rem;
+}
+
+.contenidoPrincipal h1,
+.contenidoPrincipal h2 {
+    margin-bottom: 1rem;
+}
+
+.contenidoPrincipal p {
+    margin-bottom: 1rem;
+}
+
+
+.carousel {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.carousel img {
+    max-height: 450px;
+    object-fit: cover;
+}
+
+
+.contenidoPrincipal form label {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.contenidoPrincipal input[type="text"],
+.contenidoPrincipal input[type="email"],
+.contenidoPrincipal input[type="password"],
+.contenidoPrincipal select {
+    padding: 0.5rem 0.75rem;
+    border: none;
+    border-radius: 0.5rem;
+    min-width: 220px;
+    margin-bottom: 0.5rem;
+}
+
+.contenidoPrincipal input[type="submit"] {
+    background-color: var(--azul-acento);
+    color: var(--texto);
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.5rem 1.5rem;
+    margin-top: 0.5rem;
+    cursor: pointer;
+}
+
+.contenidoPrincipal input[type="submit"]:hover {
+    filter: brightness(1.1);
+}
+
+
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--texto);
+}
+
+
+.footerPrincipal {
+    background-color: var(--azul-oscuro);
+    padding: 1rem 2rem;
+    text-align: center;
+    color: var(--texto);
+}
+
+
+@media (max-width: 576px) {
+    .headerPrincipal .nav {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .contenidoPrincipal {
+        margin: 1rem auto;
+        padding: 1rem;
+    }
+}
