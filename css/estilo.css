@@ -9,7 +9,7 @@ body {
 }
 
 .headerPrincipal {
-    background-color: #1A1D46;
+    background-color: #0b234b;
     display: flex;
     justify-content: space-between;
     padding: 1rem 2rem;
@@ -22,7 +22,7 @@ body {
 }
 
 .footerPrincipal {
-    background-color: #1A1D46;
+    background-color: #0b234b;
     padding: 1rem 2rem;
     text-align: center;
     color: white;
@@ -32,7 +32,7 @@ body {
     padding: 1rem;
     margin-left: 1.5rem;
     margin-right: 1.5rem;
-    background-color: #D5B0B0;
+    background-color: #0f2f66;
 }
 
 .logo {
