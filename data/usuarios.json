@@ -1,4 +1,4 @@
 {"usuarios": [
-    { "id": 1, "usuario": "test", "correo": "test@gmail.com", "contraseña": "123"},
-    { "id": 2, "usuario": "test2", "correo": "test2@gmail.com", "contraseña": "456"}
+    { "id": 1, "usuario": "cliente1", "contraseña": "123"},
+    { "id": 2, "usuario": "cliente2", "contraseña": "456"}
 ]}
