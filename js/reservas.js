@@ -147,7 +147,7 @@ async function cargarCanchas() {
       selectCancha.appendChild(crearOpcion(cancha.id, cancha.nombre + " (" + cancha.deporte + ")"));
     }
   } catch (error) {
-    estado.classList.add("text-danger");
+    estado.classList.add("text-warning");
     estado.textContent = "No se pudieron cargar las canchas. " + error.message;
   }
 }

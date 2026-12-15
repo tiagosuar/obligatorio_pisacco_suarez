@@ -25,7 +25,7 @@ async function iniciarSesion() {
       estado.textContent = "Usuario o contraseña incorrectos.";
     } else {
       sessionStorage.setItem("nombre", encontrado.usuario);
-      estado.classList.remove("text-danger");
+      estado.classList.remove("text-warning");
       estado.textContent = "Bienvenido, " + encontrado.usuario + ".";
       enlaceReservas.classList.remove("d-none");
       actualizarMenu();
@@ -39,7 +39,7 @@ async function iniciarSesion() {
 formulario.addEventListener("submit", function (evento) {
   evento.preventDefault();
   estado.textContent = "";
-  estado.classList.add("text-danger");
+  estado.classList.add("text-warning");
   enlaceReservas.classList.add("d-none");
   let valido = true;
 
