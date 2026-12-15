@@ -87,7 +87,7 @@ async function cargarCanchas() {
     zonaFiltro.classList.remove("d-none");
     mostrarCanchas();
   } catch (error) {
-    estado.classList.add("text-danger");
+    estado.classList.add("text-warning");
     estado.textContent = "No se pudieron cargar las canchas. Intente nuevamente más tarde.";
   }
 }

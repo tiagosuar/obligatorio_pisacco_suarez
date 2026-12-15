@@ -30,7 +30,6 @@ function crearFila(reserva, numero, alCancelar) {
     celdaAccion.appendChild(boton);
     fila.appendChild(crearCelda("Activa"));
   } else {
-    fila.classList.add("text-muted");
     fila.appendChild(crearCelda("Cancelada"));
   }
 
