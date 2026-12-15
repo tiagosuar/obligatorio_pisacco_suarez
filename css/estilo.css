@@ -99,6 +99,8 @@ body {
 
 .contenidoPrincipal label {
     color: rgb(134, 195, 236);
+    font-weight: 600;
+    margin-bottom: 0.25rem;
 }
 
 
@@ -114,12 +116,6 @@ body {
 .carousel img {
     max-height: 450px;
     object-fit: cover;
-}
-
-
-.contenidoPrincipal form label {
-    font-weight: 600;
-    margin-bottom: 0.25rem;
 }
 
 .contenidoPrincipal input[type="text"],
