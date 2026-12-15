@@ -1,59 +1,90 @@
-const tbodyReservas = document.querySelector("table tbody");
-const STORAGE_KEY = "reservasTinas";
+const tabla = document.getElementById("tabla");
+const cuerpo = document.getElementById("listaReservas");
+const resumen = document.getElementById("resumen");
+const aviso = document.getElementById("aviso");
 
-function obtenerReservas() {
-  return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+const cliente = sessionStorage.getItem("nombre");
+const reservas = cargarReservas();
+
+function crearCelda(texto) {
+  const celda = document.createElement("td");
+  celda.textContent = texto;
+  return celda;
 }
 
-function guardarReservas(reservas) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(reservas));
-}
+function crearFila(reserva, numero, alCancelar) {
+  const fila = document.createElement("tr");
+  const celdaAccion = document.createElement("td");
 
-function cancelarReserva(id) {
-  const reservasActualizadas = obtenerReservas().filter(
-    (reserva) => String(reserva.id) !== String(id)
-  );
-  guardarReservas(reservasActualizadas);
-  renderizarReservas();
-}
+  fila.appendChild(crearCelda(numero));
+  fila.appendChild(crearCelda(reserva.cancha));
+  fila.appendChild(crearCelda(reserva.dia));
+  fila.appendChild(crearCelda(reserva.turno + ":00"));
+  fila.appendChild(crearCelda("$" + reserva.precio));
 
-function renderizarReservas() {
-  if (!tbodyReservas) return;
-
-  const reservas = obtenerReservas();
-  tbodyReservas.innerHTML = "";
-
-  if (reservas.length === 0) {
-    tbodyReservas.innerHTML = `
-      <tr>
-        <td colspan="6" class="text-center">No tenés reservas registradas.</td>
-      </tr>
-    `;
-    return;
+  if (reserva.estado === "activa") {
+    const boton = document.createElement("button");
+    boton.textContent = "Cancelar";
+    boton.classList.add("btn", "btn-danger", "btn-sm");
+    boton.addEventListener("click", alCancelar);
+    celdaAccion.appendChild(boton);
+    fila.appendChild(crearCelda("Activa"));
+  } else {
+    fila.classList.add("text-muted");
+    fila.appendChild(crearCelda("Cancelada"));
   }
 
-  reservas.forEach((reserva, index) => {
-    const fila = document.createElement("tr");
-
-    fila.innerHTML = `
-      <th scope="row">${index + 1}</th>
-      <td>${reserva.canchaNombre}</td>
-      <td>${reserva.dia}</td>
-      <td>${reserva.hora} ($${reserva.precio})</td>
-      <td>
-        <button type="button" class="btn btn-danger btn-sm" data-id="${reserva.id}">
-          Cancelar
-        </button>
-      </td>
-    `;
-
-    const botonCancelar = fila.querySelector("button[data-id]");
-    botonCancelar.addEventListener("click", () => {
-      cancelarReserva(reserva.id);
-    });
-
-    tbodyReservas.appendChild(fila);
-  });
+  fila.appendChild(celdaAccion);
+  return fila;
 }
 
-document.addEventListener("DOMContentLoaded", renderizarReservas);
+function cancelarReserva(posicion) {
+  reservas[posicion].estado = "cancelada";
+  guardarReservas(reservas);
+  mostrarReservas();
+}
+
+function mostrarReservas() {
+  let numero = 0;
+  let activas = 0;
+  let total = 0;
+
+  cuerpo.innerHTML = "";
+
+  for (let i = 0; i < reservas.length; i++) {
+    if (reservas[i].cliente === cliente) {
+      numero = numero + 1;
+      if (reservas[i].estado === "activa") {
+        activas = activas + 1;
+        total = total + reservas[i].precio;
+      }
+      cuerpo.appendChild(crearFila(reservas[i], numero, function () {
+        cancelarReserva(i);
+      }));
+    }
+  }
+
+  if (numero === 0) {
+    tabla.classList.add("d-none");
+    resumen.textContent = "";
+    aviso.textContent = "No tiene reservas.";
+    aviso.classList.remove("d-none");
+  } else {
+    tabla.classList.remove("d-none");
+    aviso.classList.add("d-none");
+    resumen.textContent = "Reservas activas: " + activas + ". Total a pagar: $" + total + ".";
+  }
+}
+
+if (cliente === null) {
+  tabla.classList.add("d-none");
+  aviso.innerHTML = "";
+  const enlace = document.createElement("a");
+  enlace.href = "ingresar.html";
+  enlace.textContent = "Ingresar";
+  aviso.textContent = "Debe iniciar sesión para ver sus reservas. ";
+  aviso.appendChild(enlace);
+  aviso.classList.remove("d-none");
+} else {
+  mostrarReservas();
+}

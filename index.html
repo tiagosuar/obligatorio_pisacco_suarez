@@ -11,31 +11,42 @@
 </head>
 
 <body>
-    <nav class="headerPrincipal">
-        <ul class="nav nav-pills nav-fill">
-            <li class="nav-item">
-                <a href="/index.html"><img src="/assets/img/logo.png" class="logo"></a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="/pages/canchas.html">Canchas</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="/pages/reservar.html">Reservar</a>
-            </li>
-            <li class="nav-item d-none" id="itemReservas">
-                <a class="nav-link" href="/pages/misReservas.html">Mis Reservas</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="/pages/ingresar.html">Ingresar</a>
-            </li>
-            <li class="nav-item d-none" id="itemCerrarSesion">
-                <a class="nav-link" href="/pages/ingresar.html" id="cerrarSesion">Cerrar sesión</a>
-            </li>
-        </ul>
+    <nav class="headerPrincipal navbar navbar-expand-md" data-bs-theme="dark">
+        <a class="navbar-brand" href="/index.html">
+            <img src="/assets/img/logo.png" class="logo" alt="TINAS">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link active" href="/index.html">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/pages/canchas.html">Canchas</a>
+                </li>
+                <li class="nav-item d-none" id="itemReservar">
+                    <a class="nav-link" href="/pages/reservar.html">Reservar</a>
+                </li>
+                <li class="nav-item d-none" id="itemReservas">
+                    <a class="nav-link" href="/pages/misReservas.html">Mis reservas</a>
+                </li>
+                <li class="nav-item" id="itemIngresar">
+                    <a class="nav-link" href="/pages/ingresar.html">Ingresar</a>
+                </li>
+                <li class="nav-item d-none" id="itemNombre">
+                    <span class="nombre" id="nombreCliente"></span>
+                </li>
+                <li class="nav-item d-none" id="itemSalir">
+                    <a class="nav-link" href="/index.html" id="salir">Salir</a>
+                </li>
+            </ul>
+        </div>
     </nav>
 
     <div class="contenidoPrincipal">
-        <h1>TINAS SORT CLUB</h1>
+        <h1>TINAS SPORT CLUB</h1>
         <p>Hola! te damos la bienvenida a TINAS, donde podes encontrar todo tipo de instalaciones
             para realizar actividades deportivas.</p>
 

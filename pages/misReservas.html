@@ -11,48 +11,68 @@
 </head>
 
 <body>
-    <nav class="headerPrincipal">
-        <ul class="nav nav-pills nav-fill">
-            <li class="nav-item">
-                <a href="/index.html"><img src="/assets/img/logo.png" class="logo"></a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="canchas.html">Canchas</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="reservar.html">Reservar</a>
-            </li>
-            <li class="nav-item d-none" id="itemReservas">
-                <a class="nav-link active" href="misReservas.html">Mis Reservas</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="ingresar.html">Ingresar</a>
-            </li>
-            <li class="nav-item d-none" id="itemCerrarSesion">
-                <a class="nav-link" href="ingresar.html" id="cerrarSesion">Cerrar sesión</a>
-            </li>
-        </ul>
+    <nav class="headerPrincipal navbar navbar-expand-md" data-bs-theme="dark">
+        <a class="navbar-brand" href="/index.html">
+            <img src="/assets/img/logo.png" class="logo" alt="TINAS">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="../index.html">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="canchas.html">Canchas</a>
+                </li>
+                <li class="nav-item d-none" id="itemReservar">
+                    <a class="nav-link" href="reservar.html">Reservar</a>
+                </li>
+                <li class="nav-item d-none" id="itemReservas">
+                    <a class="nav-link active" href="misReservas.html">Mis reservas</a>
+                </li>
+                <li class="nav-item" id="itemIngresar">
+                    <a class="nav-link" href="ingresar.html">Ingresar</a>
+                </li>
+                <li class="nav-item d-none" id="itemNombre">
+                    <span class="nombre" id="nombreCliente"></span>
+                </li>
+                <li class="nav-item d-none" id="itemSalir">
+                    <a class="nav-link" href="../index.html" id="salir">Salir</a>
+                </li>
+            </ul>
+        </div>
     </nav>
 
     <div class="contenidoPrincipal">
         <h2>Mis Reservas</h2>
-        <table class="table">
+        <p id="aviso" class="d-none"></p>
+        <p id="resumen"></p>
+        <div class="table-responsive" id="tabla">
+        <table class="table table-sm text-nowrap align-middle">
             <thead>
                 <tr>
                     <th scope="col">#</th>
                     <th scope="col">Cancha</th>
                     <th scope="col">Día</th>
                     <th scope="col">Hora</th>
+                    <th scope="col">Precio</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col">Acción</th>
                 </tr>
             </thead>
             <tbody id="listaReservas"></tbody>
         </table>
+        </div>
     </div>
 
     <footer class="footerPrincipal">
         <p>Complejo deportivo "TINAS" - Todos los derechos reservados</p>
     </footer>
     <script src="../js/header.js"></script>
+    <script src="../js/almacen.js"></script>
+    <script src="../js/misReservas.js"></script>
 </body>
 
 </html>

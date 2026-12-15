@@ -1,22 +1,25 @@
+const itemReservar = document.getElementById("itemReservar");
 const itemReservas = document.getElementById("itemReservas");
-const itemCerrarSesion = document.getElementById("itemCerrarSesion");
-const cerrarSesion = document.getElementById("cerrarSesion");
+const itemIngresar = document.getElementById("itemIngresar");
+const itemNombre = document.getElementById("itemNombre");
+const nombreCliente = document.getElementById("nombreCliente");
+const itemSalir = document.getElementById("itemSalir");
+const salir = document.getElementById("salir");
 
 function actualizarMenu() {
-  if (sessionStorage.getItem("nombre") !== null) {
-    if (itemReservas !== null) {
-      itemReservas.classList.remove("d-none");
-    }
-    if (itemCerrarSesion !== null) {
-      itemCerrarSesion.classList.remove("d-none");
-    }
+  const nombre = sessionStorage.getItem("nombre");
+  if (nombre !== null) {
+    itemReservar.classList.remove("d-none");
+    itemReservas.classList.remove("d-none");
+    itemIngresar.classList.add("d-none");
+    nombreCliente.textContent = nombre;
+    itemNombre.classList.remove("d-none");
+    itemSalir.classList.remove("d-none");
   }
 }
 
-if (cerrarSesion !== null) {
-  cerrarSesion.addEventListener("click", function () {
-    sessionStorage.removeItem("nombre");
-  });
-}
+salir.addEventListener("click", function () {
+  sessionStorage.removeItem("nombre");
+});
 
 actualizarMenu();
