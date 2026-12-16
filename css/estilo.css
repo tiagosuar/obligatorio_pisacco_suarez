@@ -2,7 +2,7 @@
 
 @font-face {
   font-family: "Monserrat";
-  src: url("../assets/font/Montserrat-Light.otf")
+  src: url("../assets/font/Montserrat-Light.otf") format('opentype');
 }
 
 
